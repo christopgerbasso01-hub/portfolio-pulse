@@ -2898,13 +2898,29 @@ const acctBadgeClass = (acct) => ({'TFSA':'badge-tfsa','FHSA':'badge-fhsa','RRSP
 
 // calcPickFitScore removed — picks now use computeFitScore() with real research API data
 
-function isMarketOpen() {
-  const now = new Date();
-  const etOffset = -4; // EDT
-  const et = new Date(now.getTime() + (now.getTimezoneOffset() + etOffset * 60) * 60000);
-  const day = et.getDay();
-  const hour = et.getHours() + et.getMinutes() / 60;
-  return day >= 1 && day <= 5 && hour >= 9.5 && hour <= 16;
+// NYSE/Nasdaq regular session (9:30–16:00 New York time). The overnight 23x5 session
+// starting Dec 2026 is not "open" here: closes and daily values still come from the 16:00 close.
+// Extend these lists each year from the NYSE holiday calendar.
+const NYSE_HOLIDAYS = new Set([
+  '2026-01-01','2026-01-19','2026-02-16','2026-04-03','2026-05-25','2026-06-19','2026-07-03',
+  '2026-09-07','2026-11-26','2026-12-25',
+  '2027-01-01','2027-01-18','2027-02-15','2027-03-26','2027-05-31','2027-06-18','2027-07-05',
+  '2027-09-06','2027-11-25','2027-12-24',
+]);
+const NYSE_EARLY_CLOSE = new Set(['2026-11-27','2026-12-24','2027-11-26']);   // close at 13:00
+
+function isMarketOpen(now = new Date()) {
+  // Real New York wall-clock time, so daylight saving (EDT/EST) is handled automatically.
+  const p = {};
+  new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hourCycle: 'h23',
+    year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', weekday: 'short' })
+    .formatToParts(now).forEach(x => { p[x.type] = x.value; });
+  if (p.weekday === 'Sat' || p.weekday === 'Sun') return false;
+  const date = `${p.year}-${p.month}-${p.day}`;
+  if (NYSE_HOLIDAYS.has(date)) return false;
+  const hour = Number(p.hour) + Number(p.minute) / 60;
+  const close = NYSE_EARLY_CLOSE.has(date) ? 13 : 16;
+  return hour >= 9.5 && hour < close;
 }
 
 // ============================================================

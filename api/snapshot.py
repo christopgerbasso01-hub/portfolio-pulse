@@ -537,11 +537,28 @@ def get_recent_snapshots(days: int = 8) -> dict:
     Return up to `days` days of snapshots keyed by date string.
     Used by the podcast generator and weekly push notification.
     """
-    today  = datetime.now(timezone.utc).date()
+    today = datetime.now(timezone.utc).date()
+    dates = [(today - timedelta(days=i)).isoformat() for i in range(days)]
     result = {}
-    for i in range(days):
-        d    = (today - timedelta(days=i)).isoformat()
-        snap = kv_get(f"snapshot:{d}")
+    # One MGET instead of `days` sequential GETs: each round trip to the database
+    # costs ~0.3 s from a hosted server, so 90 GETs took ~27 s on a cold page load.
+    try:
+        raws = _kv(["MGET", *[f"snapshot:{d}" for d in dates]]).get("result") or []
+    except Exception:
+        raws = None
+    if raws is None or len(raws) != len(dates):          # fall back to the slow path
+        for d in dates:
+            snap = kv_get(f"snapshot:{d}")
+            if snap:
+                result[d] = snap
+        return result
+    for d, raw in zip(dates, raws):
+        if raw is None:
+            continue
+        try:
+            snap = json.loads(raw) if isinstance(raw, str) else raw
+        except ValueError:
+            continue
         if snap:
             result[d] = snap
     return result

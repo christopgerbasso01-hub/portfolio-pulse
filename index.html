@@ -7172,7 +7172,7 @@ async function fetchExtraTickerPrices() {
   if (!extras.length) return {};
   try {
     const r = await fetch(`${CONFIG.API_BASE}/api/quote?tickers=${extras.join(',')}`,
-                          { signal: AbortSignal.timeout(8000) });
+                          { signal: AbortSignal.timeout(45000) });
     return r.ok ? await r.json() : {};
   } catch(e) { return {}; }
 }
@@ -7182,7 +7182,9 @@ async function fetchMarketData() {
   if (_activeCtrl) _activeCtrl.abort();
   clearTimeout(_ctrlTimer);
   _activeCtrl = new AbortController();
-  _ctrlTimer  = setTimeout(() => _activeCtrl?.abort(), 12000);
+  // 60 s, not 12: a sleeping free host needs up to a minute to wake and the price call itself
+  // takes 8-18 s there. Giving up at 12 s left the dashes on screen and restarted the same slow call.
+  _ctrlTimer  = setTimeout(() => _activeCtrl?.abort(), 60000);
 
   try {
     // Fetch main prices + any extra tickers from new transactions in parallel
@@ -7979,8 +7981,12 @@ document.addEventListener('visibilitychange', () => {
     if (pulling && parseFloat(ind.style.opacity) >= 0.99) {
       ind.textContent   = '↻  Refreshing…';
       ind.style.opacity = '1';
-      refreshAll();
-      setTimeout(() => { ind.style.opacity = '0'; ind.textContent = '↓  Pull to refresh'; }, 1200);
+      // Stay visible until the prices actually arrive (can take several seconds on a free host),
+      // so the pull never looks like it did nothing.
+      Promise.resolve(refreshAll()).catch(() => {}).finally(() => {
+        ind.textContent = '✓  Updated';
+        setTimeout(() => { ind.style.opacity = '0'; ind.textContent = '↓  Pull to refresh'; }, 1200);
+      });
     } else {
       ind.style.opacity = '0';
     }

@@ -1,6 +1,7 @@
 from http.server import BaseHTTPRequestHandler
 import json
 import os
+import threading
 import time
 import requests
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -241,6 +242,56 @@ def _fetch_one(session, ticker):
     except Exception as e:
         _fetch_errors[ticker] = str(e)
         return ticker, None
+
+
+# ── Serve the last answer instantly, refresh in the background ───────────────
+# Building the full response takes 8-18 s on a small always-on host (Render free), so every
+# page poll used to wait that long. On a long-lived server we keep the last finished response
+# and hand it out at once; if it is older than _RESP_FRESH_S one background thread rebuilds it
+# (a stuck rebuild is abandoned after 60 s). Past _RESP_STALE_MAX_S we rebuild inline.
+# Serverless hosts (Vercel) freeze threads after the response, so they keep the old behaviour.
+_RESP_FRESH_S     = 8
+_RESP_STALE_MAX_S = 900
+_resp_cache   = {"ts": 0.0, "body": None}
+_resp_lock    = threading.Lock()      # guards _refresh_started
+_build_lock   = threading.Lock()      # one inline build at a time
+_refresh_started = 0.0
+_SWR = not os.environ.get("VERCEL")
+
+
+def _store_body(body: bytes) -> bytes:
+    _resp_cache["body"], _resp_cache["ts"] = body, time.time()
+    return body
+
+
+def _refresh_in_background(build) -> None:
+    global _refresh_started
+    try:
+        _store_body(build())
+    except Exception as exc:                       # keep serving the old answer
+        _fetch_errors["background_refresh"] = str(exc)
+    finally:
+        _refresh_started = 0.0
+
+
+def _serve_body(build) -> bytes:
+    global _refresh_started
+    body, ts = _resp_cache["body"], _resp_cache["ts"]
+    age = time.time() - ts if body is not None else None
+    if _SWR and body is not None and age <= _RESP_STALE_MAX_S:
+        if age > _RESP_FRESH_S:
+            with _resp_lock:
+                if time.time() - _refresh_started > 60:
+                    _refresh_started = time.time()
+                    threading.Thread(target=_refresh_in_background, args=(build,), daemon=True).start()
+        return body
+    if not _SWR:
+        return build()
+    with _build_lock:                              # several cold requests share one build
+        body, ts = _resp_cache["body"], _resp_cache["ts"]
+        if body is not None and time.time() - ts <= _RESP_FRESH_S:
+            return body
+        return _store_body(build())
 
 
 def fetch_prices(extra_tickers: set = None) -> dict:
@@ -641,6 +692,16 @@ class handler(BaseHTTPRequestHandler):
         self.end_headers()
 
     def do_GET(self):
+        body = _serve_body(self._build_body)
+        self.send_response(200)
+        self.send_header("Content-Type",   "application/json")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control",  "public, max-age=0, must-revalidate")
+        self._cors()
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _build_body(self) -> bytes:
         # ── Determine any extra KV tickers to price-fetch ─────────────────────
         extra_tickers: set = set()
         try:
@@ -705,14 +766,7 @@ class handler(BaseHTTPRequestHandler):
             "_debug_errors":  dict(_fetch_errors) if _fetch_errors else None,
         }
 
-        body = json.dumps(resp).encode()
-        self.send_response(200)
-        self.send_header("Content-Type",   "application/json")
-        self.send_header("Content-Length", str(len(body)))
-        self.send_header("Cache-Control",  "public, max-age=0, must-revalidate")
-        self._cors()
-        self.end_headers()
-        self.wfile.write(body)
+        return json.dumps(resp).encode()
 
     def _cors(self):
         self.send_header("Access-Control-Allow-Origin",  "*")

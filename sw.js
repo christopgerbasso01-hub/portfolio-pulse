@@ -11,7 +11,7 @@
  * next one, and a hard refresh does not bypass the service worker.
  */
 
-const CACHE     = 'portfolio-pulse-v114';
+const CACHE     = 'portfolio-pulse-v115';
 const bootSeen  = new Set();   // API paths already answered since the app was last opened
 const API_CACHE = 'portfolio-pulse-api-v28';
 

@@ -1,7 +1,7 @@
 name: Keep Render awake
 
 # Render's free plan puts the site to sleep after 15 minutes without a visit, and waking it
-# takes up to a minute. This opens /healthz every few minutes so it stays awake.
+# takes up to a minute. This opens /healthz (and /api/market, to keep prices warm) every few minutes.
 # GitHub runs scheduled jobs on a best-effort basis (they can be late), and this repository is
 # public so the minutes are free. Delete this file if you move to an always-on host.
 on:
@@ -17,4 +17,7 @@ jobs:
       - name: Open /healthz
         env:
           SITE: ${{ vars.SITE_URL || 'https://portfolio-pulse-dun.vercel.app' }}
-        run: curl -s -o /dev/null -m 90 -w "HTTP %{http_code} in %{time_total}s\n" "$SITE/healthz" || true
+        run: |
+          curl -s -o /dev/null -m 90 -w "healthz: HTTP %{http_code} in %{time_total}s\n" "$SITE/healthz" || true
+          # Also keeps the server's price answer warm so the app opens with numbers already waiting.
+          curl -s -o /dev/null -m 90 -w "market:  HTTP %{http_code} in %{time_total}s\n" "$SITE/api/market" || true

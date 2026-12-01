@@ -2683,7 +2683,9 @@ td.flash-dn,.mw-value.flash-dn{animation-name:flash-dn}
 const CONFIG = {
   // Same address the page was loaded from, so the site works on any host (Vercel, Render, ...).
   API_BASE: location.protocol === 'file:' ? 'https://portfolio-pulse-dun.vercel.app' : location.origin,
-  MARKET_REFRESH_MS: 20_000,          // market open (was 5 s: ~17,000 calls a day from one open tab)
+  // Market open. Vercel bills per call, so 20 s there (5 s once used ~17,000 calls a day from one tab).
+  // Any other host answers from its last finished result in milliseconds, so ask every 10 s.
+  MARKET_REFRESH_MS: /vercel\.app$/.test(location.hostname) ? 20_000 : 10_000,
   MARKET_REFRESH_CLOSED_MS: 120_000,  // market closed
 };
 

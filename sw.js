@@ -11,7 +11,8 @@
  * next one, and a hard refresh does not bypass the service worker.
  */
 
-const CACHE     = 'portfolio-pulse-v112';
+const CACHE     = 'portfolio-pulse-v113';
+const bootSeen  = new Set();   // API paths already answered since the app was last opened
 const API_CACHE = 'portfolio-pulse-api-v28';
 
 // Icon URLs carry the same ?v= as index.html/manifest.json reference, so the
@@ -55,6 +56,33 @@ self.addEventListener('fetch', e => {
   // Don't intercept non-GET or cross-origin non-API requests
   if (request.method !== 'GET') return;
 
+  // The two read-only calls behind the headline numbers. On the FIRST request after the app is
+  // opened, if the host is still waking up (free hosts sleep) and a saved answer exists, show the
+  // saved numbers after API_WAIT_MS instead of dashes; the network request carries on and refreshes
+  // the saved answer, and the page's own polling picks the fresh data up. Later polls wait normally.
+  if (url.pathname === '/api/market' || url.pathname === '/api/snapshot') {
+    const API_WAIT_MS = 2500;
+    const first = !bootSeen.has(url.pathname);
+    bootSeen.add(url.pathname);
+    const network = fetch(request).then(resp => {
+      if (resp.ok) {
+        const clone = resp.clone();
+        caches.open(API_CACHE).then(c => c.put(request, clone));
+      }
+      return resp;
+    });
+    e.respondWith(
+      caches.match(request).then(saved => {
+        if (!saved) return network.catch(() => caches.match(request));
+        if (!first) return network.catch(() => saved);
+        const slow = new Promise(res => setTimeout(() => res(saved), API_WAIT_MS));
+        return Promise.race([network.catch(() => saved), slow]);
+      })
+    );
+    e.waitUntil(network.catch(() => {}));
+    return;
+  }
+
   // API calls: network-first, stale fallback (shows last known data offline)
   if (url.pathname.startsWith('/api/')) {
     e.respondWith(
@@ -80,6 +108,7 @@ self.addEventListener('fetch', e => {
     // within NAV_WAIT_MS and a saved copy exists, open the saved copy now; the network
     // request carries on and refreshes the saved copy for next time.
     const NAV_WAIT_MS = 3500;
+    bootSeen.clear();                                    // a fresh app open: allow one saved answer per API again
     const network = fetch(request).then(resp => {
       if (resp.ok) {
         const clone = resp.clone();

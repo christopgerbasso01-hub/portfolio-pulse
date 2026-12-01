@@ -1,0 +1,20 @@
+name: Keep Render awake
+
+# Render's free plan puts the site to sleep after 15 minutes without a visit, and waking it
+# takes up to a minute. This opens /healthz every few minutes so it stays awake.
+# GitHub runs scheduled jobs on a best-effort basis (they can be late), and this repository is
+# public so the minutes are free. Delete this file if you move to an always-on host.
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Open /healthz
+        env:
+          SITE: ${{ vars.SITE_URL || 'https://portfolio-pulse-dun.vercel.app' }}
+        run: curl -s -o /dev/null -m 90 -w "HTTP %{http_code} in %{time_total}s\n" "$SITE/healthz" || true

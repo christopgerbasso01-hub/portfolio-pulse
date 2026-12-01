@@ -11,7 +11,7 @@
  * next one, and a hard refresh does not bypass the service worker.
  */
 
-const CACHE     = 'portfolio-pulse-v111';
+const CACHE     = 'portfolio-pulse-v112';
 const API_CACHE = 'portfolio-pulse-api-v28';
 
 // Icon URLs carry the same ?v= as index.html/manifest.json reference, so the
@@ -75,17 +75,27 @@ self.addEventListener('fetch', e => {
   // HTML documents: network-first. The cached copy is an offline fallback only,
   // never the primary response — otherwise a fresh deploy stays invisible.
   if (request.mode === 'navigate' || request.destination === 'document') {
+    // A free host that has gone to sleep takes up to a minute to answer, which a standalone
+    // home-screen app shows as a blank dark screen. So if the network has not answered
+    // within NAV_WAIT_MS and a saved copy exists, open the saved copy now; the network
+    // request carries on and refreshes the saved copy for next time.
+    const NAV_WAIT_MS = 3500;
+    const network = fetch(request).then(resp => {
+      if (resp.ok) {
+        const clone = resp.clone();
+        caches.open(CACHE).then(c => c.put(request, clone));
+      }
+      return resp;
+    });
+    const saved = () => caches.match(request).then(r => r || caches.match('/'));
     e.respondWith(
-      fetch(request)
-        .then(resp => {
-          if (resp.ok) {
-            const clone = resp.clone();
-            caches.open(CACHE).then(c => c.put(request, clone));
-          }
-          return resp;
-        })
-        .catch(() => caches.match(request).then(r => r || caches.match('/')))
+      caches.match(request).then(r => r || caches.match('/')).then(have => {
+        if (!have) return network;                       // first ever visit: nothing saved, just wait
+        const slow = new Promise(res => setTimeout(() => res(have), NAV_WAIT_MS));
+        return Promise.race([network.catch(() => saved()), slow]);
+      })
     );
+    e.waitUntil(network.catch(() => {}));                // keep the worker alive until the refresh lands
     return;
   }
 

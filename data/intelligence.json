@@ -1,297 +1,262 @@
 {
   "macro": [
     {
-      "title": "Fed’s Upcoming Rate Decision Could Spark Market Volatility",
-      "category": "monetary-policy",
-      "impact": "MED",
+      "title": "USD/CAD volatility spikes on new Iran oil sanctions",
+      "category": "fx",
+      "impact": "HIGH",
       "confidence": 78,
-      "body": "The Federal Reserve is expected to raise rates this week, a move that historically triggers short‑term equity volatility while supporting the US dollar. For a portfolio heavily weighted in USD‑denominated leveraged equity ETFs, the net effect hinges on the balance between equity draw‑down and currency gains.",
-      "bull": "If the hike is modest and markets view it as a sign of confidence, equity ETFs could rally.",
-      "bull_estimate": "SPXL $51,128 CAD × 4% ≈ +$2,045 CAD",
-      "bull_probability": 40,
-      "base": "A typical post‑hike reaction sees modest equity gains offset by a stronger USD.",
-      "base_estimate": "UDOW $17,755 CAD × 2% ≈ +$355 CAD",
-      "base_probability": 40,
-      "bear": "A larger-than‑expected hike could trigger a sell‑off in high‑beta leveraged ETFs.",
-      "bear_estimate": "FNGU $40,841 CAD × -6% ≈ -$2,450 CAD",
+      "body": "Fresh sanctions on Iran's oil transport are likely to tighten global oil supply, prompting a rally in the US dollar as investors seek safe‑haven assets. A stronger USD will boost the CAD value of the portfolio’s $133,679 USD notional, currently $190,532 CAD.",
+      "bull": "USD strengthens, lifting CAD value of USD‑denominated holdings.",
+      "bull_estimate": "USD/CAD +0.02 → +$2,674 CAD impact applied to total USD exposure ($190,532 CAD).",
+      "bull_probability": 45,
+      "base": "Modest USD appreciation of 0.01.",
+      "base_estimate": "USD/CAD +0.01 → +$1,337 CAD impact applied to total USD exposure.",
+      "base_probability": 35,
+      "bear": "USD weakens if sanctions are mitigated, eroding CAD value of USD assets.",
+      "bear_estimate": "USD/CAD -0.01 → -$1,337 CAD impact applied to total USD exposure.",
       "bear_probability": 20
     },
     {
-      "title": "Canadian Housing Market Cooling Slows FHSA Contributions",
-      "category": "macro-economic",
-      "impact": "LOW",
-      "confidence": 65,
-      "body": "Recent data show a slowdown in Toronto home price growth, reducing the urgency for first‑time buyers to draw down FHSA balances. This eases cash‑flow pressure on the FHSA account, leaving more room for investment.",
-      "bull": "Lower home price pressure frees FHSA cash for higher‑return assets.",
-      "bull_estimate": "FHSA cash $1,381 CAD × 100% = +$1,381 CAD (potential redeployment)",
-      "bull_probability": 35,
-      "base": "Current FHSA balance remains modest; no immediate impact on portfolio value.",
-      "base_estimate": "FHSA cash $1,381 CAD × 0% = $0 CAD",
-      "base_probability": 45,
-      "bear": "If prices dip further, FHSA contributions may be delayed, leaving cash idle.",
-      "bear_estimate": "FHSA cash $1,381 CAD × 0% = $0 CAD (opportunity cost)",
-      "bear_probability": 20
-    },
-    {
-      "title": "China Manufacturing PMI Signals Weak Global Demand",
-      "category": "geopolitical",
+      "title": "Oil price surge from Middle‑East tension lifts energy equities",
+      "category": "commodities",
       "impact": "MED",
       "confidence": 70,
-      "body": "The latest PMI for Chinese factories fell below the 50‑point expansion threshold, hinting at a slowdown in global manufacturing demand. This could weigh on semiconductor and industrial exposure in the portfolio.",
-      "bull": "A temporary dip may create buying opportunities in undervalued tech.",
-      "bull_estimate": "TSM $7,811 CAD × 3% ≈ +$234 CAD",
+      "body": "The Houthi drone strike on a Saudi gas facility adds to supply‑side concerns, likely pushing Brent crude higher. Canadian‑listed energy stocks such as ENB.TO and SHEL will benefit from higher oil prices, while their CAD pricing insulates them from FX moves.",
+      "bull": "Higher oil prices boost ENB and SHEL earnings.",
+      "bull_estimate": "Assume 5% price lift on ENB ($5,574 CAD) and SHEL ($3,004 CAD) → +$429 CAD + $150 CAD ≈ +$579 CAD.",
+      "bull_probability": 40,
+      "base": "Oil price remains stable.",
+      "base_estimate": "No material change to ENB or SHEL.",
+      "base_probability": 45,
+      "bear": "Oil prices fall if the incident is contained, pressuring energy stocks.",
+      "bear_estimate": "Assume 5% drop on ENB and SHEL → -$279 CAD - $150 CAD ≈ -$429 CAD.",
+      "bear_probability": 15
+    },
+    {
+      "title": "US credit markets tighten after House averts shutdown",
+      "category": "credit",
+      "impact": "LOW",
+      "confidence": 60,
+      "body": "The House vote to keep the government funded removes immediate fiscal uncertainty but signals tighter credit conditions as Treasury issuance may rise. Corporate bond spreads could widen modestly, affecting high‑yield exposure in leveraged ETFs.",
+      "bull": "Stable credit spreads support leveraged ETFs.",
+      "bull_estimate": "Assume 0.2% spread tightening on SPXL ($51,128 CAD) → +$102 CAD.",
       "bull_probability": 30,
-      "base": "Mixed impact; modest downside on semiconductor exposure.",
-      "base_estimate": "SOXL $17,384 CAD × -2% ≈ -$348 CAD",
-      "base_probability": 50,
-      "bear": "Prolonged weakness could depress semiconductor demand, hitting GPU‑related holdings.",
-      "bear_estimate": "SOXL $17,384 CAD × -5% ≈ -$869 CAD",
-      "bear_probability": 20
+      "base": "Credit conditions unchanged.",
+      "base_estimate": "No impact.",
+      "base_probability": 55,
+      "bear": "Wider spreads pressure leveraged equity ETFs.",
+      "bear_estimate": "Assume 0.5% spread widening on SPXL → -$256 CAD.",
+      "bear_probability": 15
     }
   ],
   "risks": [
     {
-      "title": "Leverage Decay Risk in 3x ETFs amid Elevated Volatility",
+      "title": "Leverage Decay Risk in 3x ETFs",
       "level": "HIGH",
-      "context": "49% of portfolio ($127,108 CAD) is in 3x leveraged ETFs (SPXL, UDOW, FNGU, SOXL). VIX is above 22, increasing decay pressure.",
-      "body": "When volatility stays elevated, daily rebalancing erodes the value of leveraged ETFs, potentially offsetting upside gains. The portfolio’s large exposure means a modest rise in VIX could generate material drag."
+      "context": "3x leveraged ETFs (SPXL $51,128, FNGU $40,841, UDOW $17,755, SOXL $17,384) represent 49% of portfolio value.",
+      "body": "When volatility spikes, the daily rebalancing of leveraged ETFs erodes returns, especially with VIX above 22. This can turn a bullish market into a net loss for the leveraged portion."
     },
     {
-      "title": "USD/CAD Currency Exposure Drag",
+      "title": "USD/CAD Depreciation Drag",
       "level": "MED",
-      "context": "USD holdings total $190,532 CAD (≈$133,679 USD). A 0.02 CAD move in USD/CAD changes portfolio value by $2,674 CAD.",
-      "body": "A strengthening Canadian dollar would reduce the CAD value of all US‑denominated positions, directly impacting the portfolio’s net worth."
+      "context": "USD exposure totals $190,532 CAD (≈ $133,679 USD). A 0.01 fall in USD/CAD reduces CAD value by $1,337.",
+      "body": "A weakening US dollar would lower the CAD value of all US‑denominated holdings (e.g., SPXL, FNGU, NVDA). The portfolio is therefore sensitive to exchange‑rate moves."
     },
     {
-      "title": "Cash Drag in RRSP Account",
+      "title": "Sector Overlap – AI‑Heavy Semiconductor Concentration",
       "level": "MED",
-      "context": "RRSP cash balance is $206 CAD, representing 1% of total portfolio.",
-      "body": "Uninvested cash earns negligible return and reduces overall portfolio efficiency, especially given the high risk tolerance and growth focus."
+      "context": "Semiconductor‑focused positions: SOXL $17,384, FNGU $40,841, TSM $7,811, NVDA $8,697, QCOM $1,217.",
+      "body": "A slowdown in AI hardware demand would hit multiple names simultaneously, amplifying downside risk through both single‑stock and sector exposure."
     }
   ],
   "news": [
     {
-      "headline": "Dollar eases before likely Fed rate hike this week",
-      "impact": "MED",
-      "confidence": 80,
-      "category": "Sector & Stock",
-      "body": "The US dollar slipped against the CAD ahead of the Fed meeting, reducing the CAD value of USD‑denominated holdings. This benefits the portfolio if the CAD strengthens.",
-      "exposure": "SPXL $51,128 CAD, FNGU $40,841 CAD, UDOW $17,755 CAD, SOXL $17,384 CAD, NVDA $8,697 CAD, TSLA $8,256 CAD, AAPL $2,018 CAD, MSFT $1,389 CAD, QCOM $1,217 CAD",
-      "outcomes": [
-        {
-          "label": "Bull",
-          "probability": 35,
-          "scenario": "USD continues to weaken, boosting CAD value of US assets.",
-          "estimate": "SPXL $51,128 CAD × 3% ≈ +$1,534 CAD"
-        },
-        {
-          "label": "Base",
-          "probability": 45,
-          "scenario": "USD stabilises, little net change.",
-          "estimate": "No material CAD impact"
-        },
-        {
-          "label": "Bear",
-          "probability": 20,
-          "scenario": "USD rebounds sharply, eroding CAD value of US holdings.",
-          "estimate": "SPXL $51,128 CAD × -4% ≈ -$2,045 CAD"
-        }
-      ]
-    },
-    {
-      "headline": "Verizon to acquire fiber‑optic broadband operator Fidium for $6.5 bn",
-      "impact": "LOW",
-      "confidence": 70,
-      "category": "Sector & Stock",
-      "body": "The deal expands Verizon’s fiber footprint, potentially improving margins in the telecom sector. Visa (V) may benefit indirectly from higher consumer spending on broadband services.",
-      "exposure": "V $2,444 CAD",
-      "outcomes": [
-        {
-          "label": "Bull",
-          "probability": 30,
-          "scenario": "Acquisition drives telecom earnings, boosting related stocks.",
-          "estimate": "V $2,444 CAD × 5% ≈ +$122 CAD"
-        },
-        {
-          "label": "Base",
-          "probability": 55,
-          "scenario": "Deal is priced in; modest impact.",
-          "estimate": "V $2,444 CAD × 1% ≈ +$24 CAD"
-        },
-        {
-          "label": "Bear",
-          "probability": 15,
-          "scenario": "Integration risks weigh on telecom sentiment.",
-          "estimate": "V $2,444 CAD × -3% ≈ -$73 CAD"
-        }
-      ]
-    },
-    {
-      "headline": "Oil settles down almost 2% on mixed supply outlook",
+      "headline": "Iran sanctions target oil transport, pressuring energy stocks",
       "impact": "MED",
       "confidence": 75,
       "category": "Sector & Stock",
-      "body": "Crude prices eased after mixed signals from supply disruptions and demand forecasts. This modestly lifts energy‑related holdings such as Enbridge (ENB) and Shell (SHEL).",
+      "body": "New sanctions on Iran’s oil logistics tighten global supply, lifting crude prices. Canadian‑listed energy holdings ENB.TO and SHEL stand to benefit from higher oil revenues.",
       "exposure": "ENB.TO $5,574 CAD, SHEL $3,004 CAD",
       "outcomes": [
         {
           "label": "Bull",
-          "probability": 40,
-          "scenario": "Oil rebounds above $80, boosting dividend‑paying energy stocks.",
-          "estimate": "ENB.TO $5,574 CAD × 4% ≈ +$223 CAD"
+          "probability": 45,
+          "scenario": "Oil climbs 7%, boosting ENB and SHEL earnings.",
+          "estimate": "ENB +5% ($279 CAD), SHEL +5% ($150 CAD) → +$429 CAD"
         },
         {
           "label": "Base",
-          "probability": 45,
-          "scenario": "Oil stays flat, little effect.",
-          "estimate": "No material CAD impact"
+          "probability": 40,
+          "scenario": "Oil stays flat, energy stocks unchanged.",
+          "estimate": "No CAD impact."
         },
         {
           "label": "Bear",
           "probability": 15,
-          "scenario": "Oil falls further, pressuring energy equities.",
-          "estimate": "ENB.TO $5,574 CAD × -3% ≈ -$167 CAD"
+          "scenario": "Oil falls 5% as alternative supplies emerge.",
+          "estimate": "ENB -5% ($-279 CAD), SHEL -5% ($-150 CAD) → -$429 CAD"
+        }
+      ]
+    },
+    {
+      "headline": "Chipmaker TSMC gains momentum ahead of key catalyst",
+      "impact": "HIGH",
+      "confidence": 80,
+      "category": "Sector & Stock",
+      "body": "Analysts note TSMC’s new Thunderbird chip entering production, expected to double its AI customer pipeline. This directly supports the portfolio’s TSM position.",
+      "exposure": "TSM $7,811 CAD",
+      "outcomes": [
+        {
+          "label": "Bull",
+          "probability": 50,
+          "scenario": "Thunderbird chip drives 12% revenue lift.",
+          "estimate": "TSM +10% ($781 CAD)"
+        },
+        {
+          "label": "Base",
+          "probability": 35,
+          "scenario": "Steady rollout, modest 3% gain.",
+          "estimate": "TSM +3% ($234 CAD)"
+        },
+        {
+          "label": "Bear",
+          "probability": 15,
+          "scenario": "Supply‑chain hiccup cuts sales 8%.",
+          "estimate": "TSM -8% ($-625 CAD)"
         }
       ]
     }
   ],
   "picks": [
     {
-      "ticker": "CNQ.TO",
+      "ticker": "ASML",
       "action": "ADD",
       "account": "RRSP",
-      "thesis": "Oil prices have steadied after recent supply‑side shocks, offering a modest upside for Canadian upstream exposure. Adding Canadian Natural Resources diversifies away from US‑centric tech leverage.",
-      "entry": "Target entry around CAD 55‑57 per share, monitor quarterly earnings for production updates."
+      "thesis": "ASML is the leading supplier of EUV lithography machines, a critical bottleneck for next‑generation chips. Recent orders from TSMC and Samsung suggest a durable growth runway, complementing existing semiconductor exposure while adding a high‑margin, non‑US component.",
+      "entry": "Target entry around €650‑€680; monitor EUV tool order backlog and quarterly earnings for catalyst."
     },
     {
-      "ticker": "AMD",
+      "ticker": "SHOP",
       "action": "ADD",
-      "account": "RRSP",
-      "thesis": "AMD benefits from the AI‑driven semiconductor demand highlighted in recent sector news, complementing existing exposure to TSM and SOXL while adding a non‑leveraged US equity.",
-      "entry": "Enter on pull‑back near USD 95‑100, watch for upcoming product roadmap announcements."
+      "account": "Investment",
+      "thesis": "Shopify’s recent partnership with major payment processors expands its merchant base beyond North America, providing a growth catalyst as e‑commerce rebounds post‑holiday season. Adds Canadian tech exposure and diversifies away from US‑centric holdings.",
+      "entry": "Consider buying on pull‑back near CAD 1,850‑1,900; watch Q4 earnings and merchant volume trends."
     },
     {
-      "ticker": "BCE.TO",
+      "ticker": "BEP-UN",
       "action": "ADD",
       "account": "RRSP",
-      "thesis": "A stable Canadian dividend payer provides cash flow and reduces overall portfolio volatility. BCE’s recent dividend increase aligns with the investor’s long‑term wealth‑building goals.",
-      "entry": "Consider buying on dips around CAD 55‑58, focus on dividend capture."
+      "thesis": "Brookfield Renewable Partners (BEP‑UN) offers stable dividend yields and exposure to renewable power assets, aligning with long‑term inflation‑hedge goals and providing Canadian‑dollar income within a tax‑sheltered account.",
+      "entry": "Enter around CAD 45‑48 per unit; catalyst is the upcoming renewable‑energy pipeline approvals."
     }
   ],
   "strengths": [
     {
-      "ticker": "SPXL",
-      "text": "Large $51,128 CAD position in a 3x S&P 500 ETF gives amplified exposure to US equity upside, matching the investor’s high risk tolerance."
+      "ticker": null,
+      "text": "Large USD exposure ($190,532 CAD) benefits from any upside in the US dollar, providing a natural hedge against CAD depreciation."
     },
     {
-      "ticker": "FNGU",
-      "text": "$40,841 CAD in a 3x FANG+ ETF provides concentrated growth exposure to leading tech names, supporting aggressive return objectives."
+      "ticker": "SPXL",
+      "text": "Holding a 3x S&P 500 ETF gives amplified upside to broad US equity rally while remaining liquid for tactical adjustments."
+    },
+    {
+      "ticker": "TXF.TO",
+      "text": "CI Tech Giants provides diversified exposure to the Canadian tech sector, balancing US‑centric holdings."
+    },
+    {
+      "ticker": "ENB.TO",
+      "text": "Enbridge’s FHSA position locks in a dividend‑paying energy asset within a tax‑advantaged account, supporting the upcoming home‑purchase plan."
     },
     {
       "ticker": "NVDA",
-      "text": "Holding $8,697 CAD of NVIDIA in a TFSA (non‑sell) locks in tax‑free upside from a leading AI chipmaker."
-    },
-    {
-      "ticker": null,
-      "text": "Significant USD exposure ($190,532 CAD) acts as a natural hedge if the Canadian dollar weakens, boosting CAD‑denominated portfolio value."
-    },
-    {
-      "ticker": null,
-      "text": "Tax‑sheltered accounts (FHSA, RRSP) contain $66,520 CAD of assets, deferring taxes on growth and supporting the upcoming home‑purchase plan."
+      "text": "NVDA remains a never‑sell position in the TFSA, preserving upside from AI‑driven GPU demand without tax consequences."
     }
   ],
   "concerns": [
     {
       "ticker": null,
-      "text": "Over‑concentration in leveraged ETFs (SPXL, UDOW, FNGU, SOXL) creates high volatility and decay risk, especially with VIX above 22."
+      "text": "Uninvested cash ($2,175 CAD total) sits idle, especially the RRSP cash ($206 CAD) which drags overall return."
+    },
+    {
+      "ticker": "FNGU",
+      "text": "FNGU’s 3x leveraged exposure to the FANG+ index adds concentration risk to high‑growth, high‑volatility tech stocks."
     },
     {
       "ticker": null,
-      "text": "Tech sector dominates the portfolio (SPXL, FNGU, TXF.TO, TSM, NVDA, TSLA, AAPL, MSFT, QCOM), limiting diversification benefits."
+      "text": "Heavy reliance on leveraged ETFs (49% of portfolio) reduces flexibility and increases volatility decay risk."
+    },
+    {
+      "ticker": "TSLA",
+      "text": "Tesla’s valuation remains sensitive to speculative merger talks and macro‑rate environment, posing single‑stock tail risk."
     },
     {
       "ticker": null,
-      "text": "Limited Canadian equity exposure beyond a few large caps (ENB, RY, BMO, SHEL) reduces protection against a potential USD/CAD appreciation."
-    },
-    {
-      "ticker": null,
-      "text": "RRSP cash drag ($206 CAD) is small but reflects the broader issue of under‑utilized contribution room, constraining growth potential."
-    },
-    {
-      "ticker": null,
-      "text": "Account‑rule constraint (no new TFSA/FHSA contributions in 2026) limits flexibility for tax‑efficient positioning."
+      "text": "Limited Canadian equity diversification outside of a few large caps (RY, BMO, ENB) may underperform if domestic market outperforms US."
     }
   ],
   "strategy_short": [
     {
       "num": "01",
-      "text": "Monitor the Fed’s upcoming rate decision; if rates stay higher than expected, consider trimming a portion of SPXL to curb leverage decay."
+      "text": "Monitor the Fed rate decision this week; if rates rise sharply, consider trimming a portion of SPXL and FNGU to reduce leverage exposure."
     },
     {
       "num": "02",
-      "text": "Deploy the RRSP cash ($206 CAD) into the new CNQ.TO position to add oil exposure and reduce cash drag."
+      "text": "Deploy the RRSP cash ($206 CAD) into a short‑term Canadian dividend ETF to capture income while awaiting a better entry point for new picks."
     },
     {
       "num": "03",
-      "text": "Set up a modest USD/CAD hedge using a short CAD‑USD futures contract to protect against a potential CAD strengthening."
+      "text": "Set a stop‑loss on SOXL at a 12% drawdown to limit downside from potential AI demand slowdown."
     }
   ],
   "strategy_mid": [
     {
       "num": "01",
-      "text": "Rebalance the portfolio over the next 12‑18 months by reducing total leveraged ETF exposure to ~35% of assets and reallocating to dividend‑yielding Canadian stocks like BCE and other financials."
+      "text": "Rebalance the portfolio to lower the leveraged ETF share to ~35% by reallocating proceeds into ASML and Brookfield Renewable for secular growth and inflation protection."
     },
     {
       "num": "02",
-      "text": "Increase RRSP contribution room each year to capture Canadian tax deductions and to fund the new AMD and BCE positions, improving diversification."
+      "text": "Increase Canadian equity exposure by adding a broad‑market index fund (e.g., iShares S&P/TSX Composite) within the Investment account to diversify away from US‑centric risk."
     },
     {
       "num": "03",
-      "text": "Evaluate adding a low‑correlation asset class such as REITs or infrastructure ETFs to smooth returns during equity market drawdowns."
+      "text": "Implement a modest USD‑CAD hedge (e.g., forward contracts covering 25% of USD notional) to mitigate potential CAD appreciation over the next 12‑18 months."
     }
   ],
   "strategy_long": [
     {
       "num": "01",
-      "text": "Build a retirement‑focused core in the RRSP with a mix of Canadian dividend leaders and broad market index funds, aiming for a 60/40 equity‑fixed income tilt by 2035."
+      "text": "Build a retirement‑focused core within the RRSP by gradually shifting from high‑beta leveraged ETFs to stable, dividend‑yielding Canadian stocks and REITs."
     },
     {
       "num": "02",
-      "text": "Plan to transition a portion of leveraged exposure into unleveraged growth stocks as the investor approaches the home‑purchase horizon, reducing volatility risk."
+      "text": "Plan for the 2027 repatriation of non‑resident status by positioning a portion of the portfolio in tax‑efficient Canadian assets to minimize future withholding taxes."
     },
     {
       "num": "03",
-      "text": "Maintain the FHSA position for the down‑payment goal, but consider reallocating a small slice into a diversified Canadian equity ETF to capture domestic market upside while preserving tax shelter."
+      "text": "Allocate a small long‑term allocation (~5% of portfolio) to real assets such as infrastructure or timberland funds to provide inflation hedge and diversification beyond equities."
     }
   ],
   "tax": [
     {
-      "ticker": null,
-      "text": "RRSP contributions generate a tax deduction against Canadian taxable income; ensure contributions stay within the 2026 limit to maximize the benefit before the non‑resident year ends."
+      "text": "RRSP contributions are still deductible for the 2026 tax year; the $206 CAD cash can be used to maximize the contribution limit before the March 2027 return to Canada, reducing taxable income."
     },
     {
-      "ticker": null,
-      "text": "US‑denominated holdings generate foreign tax credits for US withholding; claim these on the Canadian return to offset Canadian tax on the same income."
+      "text": "Since FHSA room is suspended for 2026, avoid new contributions there and focus on RRSP growth; any future FHSA withdrawals for the GTA home purchase will be tax‑free if the account is re‑opened after residency is restored."
     },
     {
-      "ticker": null,
-      "text": "Dividends from Canadian stocks (ENB, RY, BMO, SHEL) are eligible for the dividend tax credit, enhancing after‑tax yield within the RRSP."
-    },
-    {
-      "ticker": null,
-      "text": "When the investor returns to Canada in March 2027, any capital gains realized while a non‑resident will be taxed at the marginal rate; consider realizing gains before departure to lock in lower rates if advantageous."
+      "text": "US‑denominated holdings generate US‑source dividends subject to 15% withholding; holding them in the RRSP shields the investor from Canadian tax on that income, enhancing after‑tax yield."
     }
   ],
-  "generated_at": "2026-12-08T00:24:44.299057+00:00",
+  "generated_at": "2026-12-08T22:16:26.922117+00:00",
   "generated_date": "December 08, 2026",
   "next_update": "6:00 AM EST next trading day",
   "earnings": {
-    "generated_at": "2026-12-08T00:26:29.027713+00:00",
+    "generated_at": "2026-12-08T22:18:07.881760+00:00",
     "recent": [
       {
         "ticker": "RY.TO",
         "name": "ROYAL BANK OF CANADA",
-        "position_cad": 5093,
+        "position_cad": 5129,
         "accounts": [
           "Investment"
         ],
@@ -315,7 +280,7 @@
       {
         "ticker": "CM.TO",
         "name": "CANADIAN IMPERIAL BANK OF COMME",
-        "position_cad": 16164,
+        "position_cad": 16305,
         "accounts": [
           "Investment",
           "TFSA"
@@ -334,13 +299,13 @@
         "revenue_qoq_pct": -2.2,
         "reaction_pct": 3.67,
         "reaction_partial": false,
-        "impact_cad": 572,
-        "weight_pct": 6.2
+        "impact_cad": 577,
+        "weight_pct": 6.3
       },
       {
         "ticker": "BMO",
         "name": "Bank Of Montreal",
-        "position_cad": 3405,
+        "position_cad": 3415,
         "accounts": [
           "TFSA"
         ],
@@ -367,7 +332,7 @@
       {
         "ticker": "AVGO",
         "name": "Broadcom Inc.",
-        "position_cad": 3537,
+        "position_cad": 3558,
         "accounts": [
           "TFSA"
         ],
@@ -376,14 +341,14 @@
         "ts": 1796850000,
         "timing": "after the close",
         "estimated": false,
-        "eps_estimate": 3.82793,
-        "revenue_estimate": 34892389970,
+        "eps_estimate": 3.82818,
+        "revenue_estimate": 34893761030,
         "weight_pct": 1.4
       },
       {
         "ticker": "COST",
         "name": "Costco Wholesale Corporation",
-        "position_cad": 4690,
+        "position_cad": 4643,
         "accounts": [
           "TFSA"
         ],
@@ -392,8 +357,8 @@
         "ts": 1796936400,
         "timing": "after the close",
         "estimated": false,
-        "eps_estimate": 4.91227,
-        "revenue_estimate": 74846942970,
+        "eps_estimate": 4.93238,
+        "revenue_estimate": 75015550110,
         "weight_pct": 1.8
       }
     ],
@@ -403,12 +368,12 @@
     {
       "symbol": "AVGO",
       "date": "2026-12-09",
-      "eps_estimate": 3.82793
+      "eps_estimate": 3.82818
     },
     {
       "symbol": "COST",
       "date": "2026-12-10",
-      "eps_estimate": 4.91227
+      "eps_estimate": 4.93238
     }
   ],
   "theme_history": [
@@ -416,16 +381,16 @@
       "date": "2026-12-08",
       "themes": [
         {
-          "category": "monetary-policy",
-          "title": "Fed’s Upcoming Rate Decision Could Spark Market Volatility"
+          "category": "fx",
+          "title": "USD/CAD volatility spikes on new Iran oil sanctions"
         },
         {
-          "category": "macro-economic",
-          "title": "Canadian Housing Market Cooling Slows FHSA Contributions"
+          "category": "commodities",
+          "title": "Oil price surge from Middle‑East tension lifts energy equities"
         },
         {
-          "category": "geopolitical",
-          "title": "China Manufacturing PMI Signals Weak Global Demand"
+          "category": "credit",
+          "title": "US credit markets tighten after House averts shutdown"
         }
       ]
     },
@@ -535,6 +500,33 @@
   "macro_history": [
     {
       "date": "2026-12-08",
+      "category": "fx",
+      "title": "USD/CAD volatility spikes on new Iran oil sanctions",
+      "body": "Fresh sanctions on Iran's oil transport are likely to tighten global oil supply, prompting a rally in the US dollar as investors seek safe‑haven assets. A stronger USD will boost the CAD value of the portfolio’s $133,679 USD notional, currently $190,532 CAD.",
+      "bull": "USD strengthens, lifting CAD value of USD‑denominated holdings.",
+      "base": "Modest USD appreciation of 0.01.",
+      "bear": "USD weakens if sanctions are mitigated, eroding CAD value of USD assets."
+    },
+    {
+      "date": "2026-12-08",
+      "category": "commodities",
+      "title": "Oil price surge from Middle‑East tension lifts energy equities",
+      "body": "The Houthi drone strike on a Saudi gas facility adds to supply‑side concerns, likely pushing Brent crude higher. Canadian‑listed energy stocks such as ENB.TO and SHEL will benefit from higher oil prices, while their CAD pricing insulates them from FX moves.",
+      "bull": "Higher oil prices boost ENB and SHEL earnings.",
+      "base": "Oil price remains stable.",
+      "bear": "Oil prices fall if the incident is contained, pressuring energy stocks."
+    },
+    {
+      "date": "2026-12-08",
+      "category": "credit",
+      "title": "US credit markets tighten after House averts shutdown",
+      "body": "The House vote to keep the government funded removes immediate fiscal uncertainty but signals tighter credit conditions as Treasury issuance may rise. Corporate bond spreads could widen modestly, affecting high‑yield exposure in leveraged ETFs.",
+      "bull": "Stable credit spreads support leveraged ETFs.",
+      "base": "Credit conditions unchanged.",
+      "bear": "Wider spreads pressure leveraged equity ETFs."
+    },
+    {
+      "date": "2026-12-08",
       "category": "monetary-policy",
       "title": "Fed’s Upcoming Rate Decision Could Spark Market Volatility",
       "body": "The Federal Reserve is expected to raise rates this week, a move that historically triggers short‑term equity volatility while supporting the US dollar. For a portfolio heavily weighted in USD‑denominated leveraged equity ETFs, the net effect hinges on the balance between equity draw‑down and currency gains.",
@@ -640,50 +632,23 @@
       "bull": "Reduced tension supports broader market risk appetite, aiding tech and aerospace holdings.",
       "base": "Geopolitical risk remains modestly elevated but stable.",
       "bear": "If talks collapse, renewed friction could spike defense spending but spike volatility."
-    },
-    {
-      "date": "2026-11-30",
-      "category": "monetary-policy",
-      "title": "Fed’s Higher‑for‑Longer Stance Pressures Credit Markets",
-      "body": "The Federal Reserve’s latest minutes reaffirm a higher‑for‑longer policy, keeping short‑term rates near the top of the cycle. Tighter financing conditions are likely to raise corporate borrowing costs and could dampen equity valuations, especially in rate‑sensitive sectors.",
-      "bull": "If the Fed signals a pause, credit spreads could tighten, supporting leveraged equity exposure.",
-      "base": "Continued high rates keep the status quo for most holdings.",
-      "bear": "A surprise rate hike would widen spreads and hurt high‑beta leveraged ETFs."
-    },
-    {
-      "date": "2026-11-30",
-      "category": "fx",
-      "title": "USD/CAD Volatility Amid Diverging Economic Data",
-      "body": "Recent US payroll strength and softer Canadian CPI have pushed USD/CAD into a volatile range. A stronger US dollar boosts the CAD value of all USD‑denominated holdings, while a reversal would erode that advantage.",
-      "bull": "A sustained USD rise adds CAD value to US stocks like NVDA, TSLA and SPXL.",
-      "base": "Mid‑range movements keep currency impact modest.",
-      "bear": "A rapid USD decline would reduce the CAD worth of the portfolio’s US exposure."
-    },
-    {
-      "date": "2026-11-30",
-      "category": "commodities",
-      "title": "Middle‑East Supply Concerns Keep Oil Prices Elevated",
-      "body": "Escalating geopolitical friction in the Gulf has tightened crude supplies, keeping Brent above $90. Higher oil prices benefit energy majors and commodity‑linked ETFs, but also raise inflation pressures globally.",
-      "bull": "Energy holdings such as SHEL could see price‑related upside.",
-      "base": "Stable supply‑risk keeps energy exposure neutral.",
-      "bear": "A de‑escalation or unexpected OPEC output increase could pull oil lower, hurting energy stocks."
     }
   ],
   "risk_history": [
+    "Leverage Decay Risk in 3x ETFs",
+    "USD/CAD Depreciation Drag",
+    "Sector Overlap – AI‑Heavy Semiconductor Concentration",
     "Leverage Decay Risk in 3x ETFs amid Elevated Volatility",
     "USD/CAD Currency Exposure Drag",
     "Cash Drag in RRSP Account",
     "Leverage Decay in 3x ETFs amid Elevated Volatility",
     "Potential USD/CAD Weakening Drag",
     "Single‑Stock Tail Risk in AI‑Heavy Semiconductor Names",
-    "Leverage Decay Risk in 3x ETFs",
     "USD/CAD Currency Exposure",
     "Cash Drag in RRSP",
     "Sector Overlap – Tech Concentration",
     "Leverage Decay Risk on 3x S&P Leveraged ETFs",
     "Concentration Risk in AI‑Heavy Semiconductor Names",
-    "Liquidity Gap in Leveraged ETFs during Elevated Volatility",
-    "FX Exposure to USD/CAD Appreciation",
-    "Cash Drag in RRSP from Uninvested Funds"
+    "Liquidity Gap in Leveraged ETFs during Elevated Volatility"
   ]
 }

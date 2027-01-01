@@ -1,290 +1,195 @@
 {
   "macro": [
     {
-      "title": "US CPI Data Expected to Show Sticky Core Inflation",
-      "category": "inflation",
+      "title": "US Fiscal Deficit Shrinks, Potential Tax Cuts Loom",
+      "category": "macro-economic",
       "impact": "MED",
       "confidence": 70,
-      "body": "The US Bureau of Labor Statistics will release the March CPI on Friday, with analysts forecasting core inflation remaining above the Fed's 2% target. Persistent price pressures could keep the Fed on a tighter monetary stance into 2027, affecting the USD/CAD exchange rate and the valuation of US‑listed growth assets held in the portfolio.",
-      "bull": "If CPI comes in cooler than expected, the Fed may cut rates sooner, boosting US equities and the USD.",
-      "bull_estimate": "USD‑denominated holdings (e.g., SPXL $47,905 CAD) could gain ~3% ≈ $1,437 CAD.",
+      "body": "The Treasury released Q4 2026 data showing a narrower deficit, fueling speculation that Congress may pursue tax relief in 2027. A lower tax burden could boost corporate earnings, especially for high‑growth US equities that dominate the portfolio’s leveraged ETFs.",
+      "bull": "If tax cuts pass, US earnings rise and the S&P 500 climbs, lifting SPXL and FNGU.",
+      "bull_estimate": "SPXL $46,885 CAD × 4% ≈ +$1,875 CAD",
       "bull_probability": 40,
-      "base": "A modest CPI surprise keeps rates unchanged, supporting current market levels.",
-      "base_estimate": "No material change to portfolio value.",
+      "base": "Moderate earnings growth keeps the leveraged ETFs near current levels.",
+      "base_estimate": "No net change",
       "base_probability": 40,
-      "bear": "A hotter CPI could delay rate cuts, pressuring US growth stocks and weakening the CAD.",
-      "bear_estimate": "SPXL $47,905 CAD could lose ~4% ≈ $1,916 CAD.",
+      "bear": "If political gridlock stalls reforms, earnings disappoint and the leveraged ETFs fall.",
+      "bear_estimate": "FNGU $44,135 CAD × -5% ≈ -$2,207 CAD",
       "bear_probability": 20
     },
     {
-      "title": "OPEC+ Extends Production Cuts Into 2027",
-      "category": "commodities",
-      "impact": "MED",
+      "title": "China Tightens Export Controls on Advanced Semiconductors",
+      "category": "credit",
+      "impact": "HIGH",
       "confidence": 65,
-      "body": "OPEC+ announced an additional 1.2 million bpd cut through mid‑2027 to support oil prices amid lingering demand concerns. Higher crude prices benefit Canadian energy exporters and any USD‑denominated exposure, while also feeding inflation pressures globally.",
-      "bull": "Higher oil supports Enbridge (ENB.TO $5,827 CAD) and Shell (SHEL $3,135 CAD) earnings.",
-      "bull_estimate": "Combined $8,962 CAD could rise ~5% ≈ $448 CAD.",
-      "bull_probability": 45,
-      "base": "Cuts are modest; price impact limited.",
-      "base_estimate": "No significant portfolio shift.",
-      "base_probability": 35,
-      "bear": "If cuts are reversed, oil falls, hurting energy exposure.",
-      "bear_estimate": "ENB.TO $5,827 CAD could drop ~6% ≈ $350 CAD.",
+      "body": "Beijing announced new licensing for high‑performance chips, limiting shipments to the US and Europe. This could constrain supply for AI‑driven firms and benefit domestic producers, reshaping the semiconductor landscape that underpins several portfolio holdings.",
+      "bull": "Domestic chipmakers like TSM and SMIC gain market share, supporting TSM.",
+      "bull_estimate": "TSM $7,338 CAD × 6% ≈ +$440 CAD",
+      "bull_probability": 35,
+      "base": "Supply constraints are partially offset by existing inventories, leaving holdings flat.",
+      "base_estimate": "No net change",
+      "base_probability": 45,
+      "bear": "Export bans hit global chip supply, hurting TSM and SOXL.",
+      "bear_estimate": "SOXL $14,831 CAD × -7% ≈ -$1,038 CAD",
       "bear_probability": 20
     },
     {
-      "title": "China Announces Accelerated AI Chip Subsidies",
-      "category": "equity-sectors",
-      "impact": "LOW",
-      "confidence": 55,
-      "body": "Beijing unveiled a new subsidy program for domestic AI semiconductor manufacturers, aiming to reduce reliance on foreign fabs. This could shift competitive dynamics for Taiwan Semiconductor (TSM $7,368 CAD) and U.S. semiconductor ETFs, but the immediate impact on the portfolio is limited.",
-      "bull": "TSM may capture market share, modestly boosting its price.",
-      "bull_estimate": "TSM $7,368 CAD up 2% ≈ $147 CAD.",
+      "title": "Eurozone Energy Transition Accelerates with Green Bond Issuance",
+      "category": "credit",
+      "impact": "MED",
+      "confidence": 60,
+      "body": "The European Investment Bank announced a record €30 bn of green bonds to fund renewable projects. Higher demand for clean‑energy assets could pressure traditional oil majors while boosting renewable‑focused equities.",
+      "bull": "Renewable stocks outperform, offering diversification beyond ENB and SHEL.",
+      "bull_estimate": "No direct portfolio position – informs future picks.",
       "bull_probability": 30,
-      "base": "Policy rollout takes time; neutral effect.",
-      "base_estimate": "No change.",
+      "base": "Current energy exposure remains unchanged in the short term.",
+      "base_estimate": "No net change",
       "base_probability": 50,
-      "bear": "If subsidies trigger trade friction, TSM could face export curbs.",
-      "bear_estimate": "TSM $7,368 CAD down 3% ≈ $221 CAD.",
+      "bear": "If investors shift capital away from oil, ENB and SHEL could see modest pressure.",
+      "bear_estimate": "ENB $5,774 CAD × -3% ≈ -$173 CAD",
       "bear_probability": 20
     }
   ],
   "risks": [
     {
-      "title": "USD/CAD Translation Risk",
+      "title": "FX Exposure Volatility",
       "level": "HIGH",
-      "context": "USD exposure of $188,172 CAD (≈ $130,430 USD) means a 0.01 move in USD/CAD changes portfolio value by $1,304 CAD.",
-      "body": "A weakening Canadian dollar (USD/CAD rise) inflates the CAD value of all US‑denominated holdings, while a strengthening CAD erodes it. With 72% of the portfolio in USD assets, even modest FX swings materially affect total equity."
+      "context": "USD holdings total CAD 185,213, representing 72% of portfolio value",
+      "body": "A 1‑cent move in USD/CAD changes the book by CAD 1,281. With the current USD exposure, a 0.5% depreciation of the dollar would erode roughly CAD 9,000 of value, tightening the portfolio’s risk profile."
     },
     {
-      "title": "Leverage Decay in Triple‑Levered ETFs",
+      "title": "Leverage Amplification Risk",
       "level": "MED",
-      "context": "Leveraged positions total $124,955 CAD (48% of portfolio) across SPXL, FNGU, UDOW, SOXL.",
-      "body": "When VIX stays above 22, daily rebalancing erodes returns on 3x ETFs. The large notional exposure amplifies both upside and decay, posing a timing risk in a volatile market."
-    },
-    {
-      "title": "AI‑Heavy Tech Concentration",
-      "level": "MED",
-      "context": "Combined CAD value of AI‑related holdings (NVDA $7,836, TSLA $7,758, TSM $7,368, SOXL $15,477, FNGU $44,826) exceeds $83,000, about 32% of the portfolio.",
-      "body": "A sector pull‑back or regulatory clamp‑down on AI could disproportionately hurt portfolio performance given the sizable exposure to high‑beta tech names."
+      "context": "48% of portfolio is 3x leveraged ETFs (SPXL, FNGU, SOXL, UDOW) totaling CAD 122,204",
+      "body": "VIX above 22 triggers decay; a 10% market decline would translate to a 30% drop in leveraged positions, potentially wiping out a significant portion of the portfolio’s equity cushion."
     }
   ],
   "news": [
     {
-      "headline": "Apple to Pay Samsung 30% More for DRAM – Cost Pressure for Apple",
-      "impact": "MED",
-      "confidence": 70,
+      "headline": "Saudi Arabia Secures $67 bn Borrowing Plan, Oil Prices Tensioned",
+      "impact": "HIGH",
+      "confidence": 75,
       "category": "Sector & Stock",
-      "body": "Apple disclosed it will increase its DRAM procurement cost from Samsung by roughly 30%, raising component expenses for upcoming iPhone models. Higher input costs could compress margins for Apple and downstream suppliers.",
-      "exposure": "AAPL $1,955 CAD",
+      "body": "Saudi’s large borrowing to fund budget deficits signals fiscal pressure that could keep oil prices elevated. Higher crude supports Canadian energy producers and oil‑linked equities in the portfolio.",
+      "exposure": "ENB.TO $5,774 CAD, SHEL $3,157 CAD, ET $1,676 CAD",
+      "outcomes": [
+        {
+          "label": "Bull",
+          "probability": 40,
+          "scenario": "Oil climbs 8%, boosting earnings for ENB and SHEL.",
+          "estimate": "ENB.TO +8% ≈ +$462 CAD"
+        },
+        {
+          "label": "Base",
+          "probability": 40,
+          "scenario": "Oil stays flat; energy holdings unchanged.",
+          "estimate": "No net change"
+        },
+        {
+          "label": "Bear",
+          "probability": 20,
+          "scenario": "Oil falls 6% on oversupply, hurting energy stocks.",
+          "estimate": "SHEL -6% ≈ -$190 CAD"
+        }
+      ]
+    },
+    {
+      "headline": "Britain Enforces First‑Ever Generational Tobacco Sales Ban",
+      "impact": "MED",
+      "confidence": 65,
+      "category": "Sector & Stock",
+      "body": "The UK ban on tobacco sales to new generations reduces long‑term consumer demand for cigarettes, pressuring retailers and lenders with exposure to tobacco‑related credit. Costco (COST) may see modest foot‑traffic shifts as consumers re‑allocate spending.",
+      "exposure": "COST $4,551 CAD",
       "outcomes": [
         {
           "label": "Bull",
           "probability": 30,
-          "scenario": "Apple absorbs cost with pricing power, shares stay flat.",
-          "estimate": "AAPL $1,955 CAD unchanged (0% impact)."
+          "scenario": "Consumers redirect spending to groceries, lifting Costco sales.",
+          "estimate": "COST +4% ≈ +$182 CAD"
         },
         {
           "label": "Base",
           "probability": 50,
-          "scenario": "Margins tighten slightly, modest share dip.",
-          "estimate": "AAPL $1,955 CAD down 2% ≈ $39 CAD."
+          "scenario": "Impact limited to UK market; Costco remains flat.",
+          "estimate": "No net change"
         },
         {
           "label": "Bear",
           "probability": 20,
-          "scenario": "Cost pass‑through fails, earnings miss, share slide.",
-          "estimate": "AAPL $1,955 CAD down 5% ≈ $98 CAD."
+          "scenario": "Retail sentiment softens, Costco faces margin pressure.",
+          "estimate": "COST -3% ≈ -$137 CAD"
         }
       ]
     },
     {
-      "headline": "OpenAI Secures Own Chip Design – Implications for Broadcom",
-      "impact": "LOW",
+      "headline": "Cuba & Nicaragua Turn to Chinese Drone Systems, Boosting Semiconductor Demand",
+      "impact": "MED",
       "confidence": 60,
       "category": "Sector & Stock",
-      "body": "OpenAI announced it will develop custom silicon for its models, reducing reliance on third‑party chips. Broadcom (AVGO $4,522 CAD) could see reduced demand for its networking ASICs tied to AI workloads.",
-      "exposure": "AVGO $4,522 CAD",
-      "outcomes": [
-        {
-          "label": "Bull",
-          "probability": 25,
-          "scenario": "Broadcom pivots to other AI customers, maintaining revenue.",
-          "estimate": "AVGO $4,522 CAD unchanged."
-        },
-        {
-          "label": "Base",
-          "probability": 55,
-          "scenario": "Minor revenue dip as OpenAI shifts spend.",
-          "estimate": "AVGO $4,522 CAD down 1% ≈ $45 CAD."
-        },
-        {
-          "label": "Bear",
-          "probability": 20,
-          "scenario": "Significant loss of AI‑related orders, earnings pressure.",
-          "estimate": "AVGO $4,522 CAD down 4% ≈ $181 CAD."
-        }
-      ]
-    },
-    {
-      "headline": "Visa Launches Stablecoin Platform – New Cross‑Border Play",
-      "impact": "MED",
-      "confidence": 65,
-      "category": "Sector & Stock",
-      "body": "Visa (V $2,556 CAD) unveiled a stablecoin infrastructure aimed at capturing a share of emerging cross‑border payment flows. This could boost transaction volumes and diversify revenue streams.",
-      "exposure": "V $2,556 CAD",
+      "body": "U.S. intelligence reports increased Chinese drone sales to Caribbean nations, raising demand for advanced chips and AI compute. This benefits semiconductor exposure in the portfolio, notably SOXL and Taiwan Semiconductor (TSM).",
+      "exposure": "SOXL $14,831 CAD, TSM $7,338 CAD",
       "outcomes": [
         {
           "label": "Bull",
           "probability": 35,
-          "scenario": "Rapid adoption drives fee growth, share rally.",
-          "estimate": "V $2,556 CAD up 4% ≈ $102 CAD."
+          "scenario": "Chip orders rise 5%, lifting semiconductor ETFs and TSM.",
+          "estimate": "SOXL +5% ≈ +$742 CAD"
         },
         {
           "label": "Base",
-          "probability": 50,
-          "scenario": "Platform rolls out gradually, modest impact.",
-          "estimate": "V $2,556 CAD unchanged."
+          "probability": 45,
+          "scenario": "Demand growth modest, holdings stay near current levels.",
+          "estimate": "No net change"
         },
         {
           "label": "Bear",
-          "probability": 15,
-          "scenario": "Regulatory hurdles stall rollout, share dip.",
-          "estimate": "V $2,556 CAD down 3% ≈ $77 CAD."
+          "probability": 20,
+          "scenario": "Geopolitical backlash curtails sales, semiconductor prices dip.",
+          "estimate": "TSM -4% ≈ -$294 CAD"
         }
       ]
     }
   ],
   "picks": [
     {
-      "ticker": "SHOP",
-      "action": "NEW",
+      "ticker": "BEP-UN",
+      "action": "ADD",
       "account": "RRSP",
-      "thesis": "Shopify is poised to benefit from its recent $3.1 bn share‑repurchase and expanding SaaS ecosystem, offering a high‑growth Canadian tech play that diversifies away from US‑centric AI exposure.",
-      "entry": "Target entry around CAD 55–57 per share; monitor earnings release in Q1 2027 for upside catalyst."
+      "thesis": "Brookfield Renewable offers clean‑energy exposure to offset oil‑heavy positions and aligns with the Eurozone green‑bond trend.",
+      "entry": "Target entry around CAD 38‑40 per unit; monitor quarterly dividend announcements."
     },
     {
-      "ticker": "BCE",
+      "ticker": "SMIC",
       "action": "NEW",
       "account": "RRSP",
-      "thesis": "Bell Canada provides stable dividend yield (~5.5%) and defensive cash flow, useful for offsetting leveraged‑ETF volatility and generating Canadian‑dollar income.",
-      "entry": "Consider phased buying near the current market price; aim for average cost below CAD 55."
-    },
-    {
-      "ticker": "ENPH",
-      "action": "WATCH",
-      "account": "RRSP",
-      "thesis": "Enphase Energy’s micro‑inverter platform is gaining market share as renewable‑energy incentives rise globally; a watch‑list addition aligns with the portfolio’s long‑term growth tilt.",
-      "entry": "Track quarterly guidance; enter on a pull‑back of 10% or better."
+      "thesis": "SMIC stands to gain from China's tightened export controls on advanced chips, capturing market share from foreign suppliers.",
+      "entry": "Enter on a pull‑back near HKD 30; watch for policy‑related earnings guidance."
     }
   ],
   "strengths": [
     {
-      "ticker": "SPXL",
-      "text": "Large notional ($47,905 CAD) in a 3x S&P 500 ETF gives amplified exposure to broad US equity upside, especially if the Fed cuts rates as hinted."
-    },
-    {
-      "ticker": "FNGU",
-      "text": "Significant AI‑focused exposure ($44,826 CAD) positions the portfolio to capture upside from continued AI adoption cycles."
-    },
-    {
-      "ticker": "ENB.TO",
-      "text": "Enbridge’s dividend‑yielding infrastructure ($5,827 CAD) offers a stable Canadian‑dollar cash flow and acts as a hedge against USD weakness."
-    },
-    {
-      "ticker": "RY.TO",
-      "text": "Royal Bank’s solid balance sheet ($5,005 CAD) provides defensive banking exposure within the Canadian equity slice."
-    },
-    {
-      "ticker": null,
-      "text": "RRSP shelter protects future home‑purchase savings from Canadian tax on investment growth, aligning with the FHSA/HBP plan."
-    }
-  ],
-  "concerns": [
-    {
-      "ticker": null,
-      "text": "Uninvested cash in RRSP ($206 CAD) is idle and subject to inflation drag, reducing overall portfolio efficiency."
-    },
-    {
-      "ticker": "SOXL",
-      "text": "Semiconductor 3x ETF ($15,477 CAD) adds further leverage overlap with FNGU and TSM, increasing sector concentration risk."
-    },
-    {
-      "ticker": null,
-      "text": "High USD exposure (72% of portfolio) creates currency risk that could erode returns if the CAD strengthens against the USD."
-    },
-    {
-      "ticker": null,
-      "text": "Account rule constraint: No new contributions can go to FHSA or TFSA in 2026, limiting tax‑advantaged capacity for fresh capital."
-    },
-    {
       "ticker": "NVDA",
-      "text": "NVDA remains a never‑sell position in the TFSA, locking in concentration risk despite recent AI‑spending pullback concerns."
+      "text": "Never‑sell position in a leading AI chipmaker, locked in TFSA for tax‑free growth."
+    },
+    {
+      "ticker": "SPXL",
+      "text": "Large exposure to the S&P 500 via a 3x leveraged ETF, amplifying upside in a bullish equity market."
+    },
+    {
+      "ticker": "TXF.TO",
+      "text": "Canadian‑listed tech giant exposure provides CAD‑denominated growth without FX drag."
     }
   ],
-  "strategy_short": [
-    {
-      "num": "01",
-      "text": "Monitor USD/CAD; if the CAD strengthens >0.02, consider modestly hedging USD exposure with short CAD/USD futures to protect leveraged ETF value."
-    },
-    {
-      "num": "02",
-      "text": "Use the RRSP cash ($206 CAD) to add a defensive dividend stock (e.g., BCE) before the next earnings season to offset leverage decay risk."
-    },
-    {
-      "num": "03",
-      "text": "Keep a watch on the Fed’s early‑2027 rate‑cut guidance; a confirmed cut could justify a short‑term tilt toward SPXL while trimming a portion of FNGU."
-    }
-  ],
-  "strategy_mid": [
-    {
-      "num": "01",
-      "text": "Gradually reduce leveraged ETF exposure (SPXL, UDOW, SOXL, FNGU) over the next 12‑18 months, reallocating proceeds into Canadian dividend leaders (ENB, RY) and the newly added SHOP position."
-    },
-    {
-      "num": "02",
-      "text": "Build a diversified REIT layer within the RRSP using the remaining cash flow from ENB and RY to capture Canadian real‑estate upside and provide inflation protection."
-    },
-    {
-      "num": "03",
-      "text": "Target a 15% allocation to clean‑energy exposure (e.g., ENPH) by Q2 2027 to align with global decarbonisation trends and diversify away from pure tech."
-    }
-  ],
-  "strategy_long": [
-    {
-      "num": "01",
-      "text": "Maintain FHSA holdings (ENB, RY) as core long‑term assets for the planned GTA home purchase, ensuring growth and dividend income while preserving tax‑free withdrawal eligibility."
-    },
-    {
-      "num": "02",
-      "text": "Position the portfolio for AI generational shifts by gradually adding AI‑infrastructure stocks outside the US (e.g., Canadian AI chip firms) to reduce US‑centric concentration."
-    },
-    {
-      "num": "03",
-      "text": "Plan for a phased repatriation of overseas earnings in March 2027, using RRSP contribution room to shelter the repatriated amount and minimize Canadian tax liability."
-    }
-  ],
-  "tax": [
-    {
-      "ticker": null,
-      "text": "All new purchases must be made in the RRSP (non‑resident year 2026) to retain tax‑deferral benefits; foreign dividend income from US holdings will generate a foreign tax credit against Canadian tax."
-    },
-    {
-      "ticker": null,
-      "text": "When the FHSA funds are withdrawn for the home‑purchase down payment (post‑2027), the withdrawal will be tax‑free, preserving the after‑tax value of the current Canadian‑listed positions."
-    }
-  ],
-  "generated_at": "2026-12-31T18:33:26.791486+00:00",
-  "generated_date": "December 31, 2026",
+  "generated_at": "2027-01-01T18:47:13.549761+00:00",
+  "generated_date": "January 01, 2027",
   "next_update": "6:00 AM EST next trading day",
   "earnings": {
-    "generated_at": "2026-12-31T18:35:19.745017+00:00",
+    "generated_at": "2027-01-01T18:48:52.424308+00:00",
     "recent": [],
     "upcoming": [
       {
         "ticker": "TSM",
         "name": "Taiwan Semiconductor Manufactur",
-        "position_cad": 7313,
+        "position_cad": 7355,
         "accounts": [
           "Investment",
           "RRSP"
@@ -294,9 +199,9 @@
         "ts": 1799906400,
         "timing": "before the open",
         "estimated": false,
-        "eps_estimate": 5.1641,
-        "revenue_estimate": 1711868195920,
-        "weight_pct": 2.8
+        "eps_estimate": 5.16754,
+        "revenue_estimate": 1710430617840,
+        "weight_pct": 2.9
       }
     ],
     "errors": 0
@@ -305,10 +210,27 @@
     {
       "symbol": "TSM",
       "date": "2027-01-14",
-      "eps_estimate": 5.1641
+      "eps_estimate": 5.16754
     }
   ],
   "theme_history": [
+    {
+      "date": "2027-01-01",
+      "themes": [
+        {
+          "category": "macro-economic",
+          "title": "US Fiscal Deficit Shrinks, Potential Tax Cuts Loom"
+        },
+        {
+          "category": "credit",
+          "title": "China Tightens Export Controls on Advanced Semiconductors"
+        },
+        {
+          "category": "credit",
+          "title": "Eurozone Energy Transition Accelerates with Green Bond Issuance"
+        }
+      ]
+    },
     {
       "date": "2026-12-31",
       "themes": [
@@ -410,26 +332,36 @@
           "title": "U.S. Treasury Debt‑Ceiling Negotiations Escalate"
         }
       ]
-    },
-    {
-      "date": "2026-12-23",
-      "themes": [
-        {
-          "category": "geopolitical",
-          "title": "US‑Iran conflict reshapes global energy supply"
-        },
-        {
-          "category": "monetary-policy",
-          "title": "Fed experiments with narrative forward guidance"
-        },
-        {
-          "category": "credit",
-          "title": "Global sovereign and corporate debt hits record Q4 levels"
-        }
-      ]
     }
   ],
   "macro_history": [
+    {
+      "date": "2027-01-01",
+      "category": "macro-economic",
+      "title": "US Fiscal Deficit Shrinks, Potential Tax Cuts Loom",
+      "body": "The Treasury released Q4 2026 data showing a narrower deficit, fueling speculation that Congress may pursue tax relief in 2027. A lower tax burden could boost corporate earnings, especially for high‑growth US equities that dominate the portfolio’s leveraged ETFs.",
+      "bull": "If tax cuts pass, US earnings rise and the S&P 500 climbs, lifting SPXL and FNGU.",
+      "base": "Moderate earnings growth keeps the leveraged ETFs near current levels.",
+      "bear": "If political gridlock stalls reforms, earnings disappoint and the leveraged ETFs fall."
+    },
+    {
+      "date": "2027-01-01",
+      "category": "credit",
+      "title": "China Tightens Export Controls on Advanced Semiconductors",
+      "body": "Beijing announced new licensing for high‑performance chips, limiting shipments to the US and Europe. This could constrain supply for AI‑driven firms and benefit domestic producers, reshaping the semiconductor landscape that underpins several portfolio holdings.",
+      "bull": "Domestic chipmakers like TSM and SMIC gain market share, supporting TSM.",
+      "base": "Supply constraints are partially offset by existing inventories, leaving holdings flat.",
+      "bear": "Export bans hit global chip supply, hurting TSM and SOXL."
+    },
+    {
+      "date": "2027-01-01",
+      "category": "credit",
+      "title": "Eurozone Energy Transition Accelerates with Green Bond Issuance",
+      "body": "The European Investment Bank announced a record €30 bn of green bonds to fund renewable projects. Higher demand for clean‑energy assets could pressure traditional oil majors while boosting renewable‑focused equities.",
+      "bull": "Renewable stocks outperform, offering diversification beyond ENB and SHEL.",
+      "base": "Current energy exposure remains unchanged in the short term.",
+      "bear": "If investors shift capital away from oil, ENB and SHEL could see modest pressure."
+    },
     {
       "date": "2026-12-31",
       "category": "inflation",
@@ -537,36 +469,11 @@
       "bull": "If the debate stalls, US equities retain momentum, benefitting leveraged ETFs.",
       "base": "Policy remains uncertain, keeping current equity exposure stable.",
       "bear": "New tax hikes depress US growth stocks, dragging leveraged ETFs lower."
-    },
-    {
-      "date": "2026-12-25",
-      "category": "regulatory",
-      "title": "China's PBOC Pledges Market Stability Amid Global Turbulence",
-      "body": "The People's Bank of China announced measures to ensure liquidity and curb excessive volatility in its financial markets. A stable yuan and Chinese equity rally can boost demand for semiconductor components and cloud services, indirectly benefiting Taiwan Semiconductor (TSM) and broader tech exposure in the portfolio.",
-      "bull": "A sustained rally in Chinese tech could lift TSM earnings.",
-      "base": "Modest upside as Chinese markets stabilize without major breakout.",
-      "bear": "If measures fail, a yuan slump could hurt export demand for TSM."
-    },
-    {
-      "date": "2026-12-25",
-      "category": "geopolitical",
-      "title": "Kyrgyzstan Energy Curbs Signal Emerging‑Market Fuel Stress",
-      "body": "Kyrgyzstan imposed strict limits on economic activity and power usage to address a fuel shortage. While the direct exposure is limited, regional energy constraints can tighten global oil markets, offering modest upside to energy‑linked holdings such as Shell (SHEL) and Enbridge (ENB).",
-      "bull": "Tighter oil supply lifts SHEL and ENB prices.",
-      "base": "Limited impact as Kyrgyzstan's share of global fuel is small.",
-      "bear": "If regional unrest spreads, risk premiums could rise, hurting energy equities."
-    },
-    {
-      "date": "2026-12-25",
-      "category": "defence‑trade",
-      "title": "Turkey Initiates Transfer of Russian S‑400 Systems to Indonesia",
-      "body": "The movement of advanced air‑defence missiles signals a shift in geopolitical alignments in Southeast Asia. Defense‑related equities and aerospace suppliers could see heightened demand, indirectly benefiting semiconductor and aerospace exposure such as Broadcom (AVGO) and the Space Exploration Tech ETF (SPCX).",
-      "bull": "Increased defence spending benefits AVGO and SPCX.",
-      "base": "Neutral effect as the market digests the news.",
-      "bear": "Escalation could trigger broader sanctions, hurting tech supply chains."
     }
   ],
   "risk_history": [
+    "FX Exposure Volatility",
+    "Leverage Amplification Risk",
     "USD/CAD Translation Risk",
     "Leverage Decay in Triple‑Levered ETFs",
     "AI‑Heavy Tech Concentration",
@@ -579,8 +486,6 @@
     "Single‑Stock Tail Risk – NVDA & TSLA",
     "Cash Drag in RRSP Account",
     "Leverage Decay in 3x ETFs Amid Elevated VIX",
-    "Concentration in AI‑Heavy Tech",
-    "Earnings Concentration in AI‑Heavy Tech",
-    "USD/CAD Weakening Risk"
+    "Concentration in AI‑Heavy Tech"
   ]
 }
